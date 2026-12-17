@@ -95,18 +95,20 @@ test.describe("choosing categories", () => {
   test("marks the ones the edited expense carries", async ({ app }) => {
     await app.openExpense("Groceries");
 
-    await expect(app.categoryChip("food")).toContainText("✕");
-    await expect(app.categoryChip("travel")).not.toContainText("✕");
+    await expect(app.selectedCategoryChips).toHaveText(["food", "shopping"]);
   });
 
   test("selects and deselects on a tap", async ({ app }) => {
     await app.openNewExpense();
 
-    await app.categoryChip("travel").click();
-    await expect(app.categoryChip("travel")).toContainText("✕");
+    const chip = app.categoryChip("travel");
+    const { width } = await chip.boundingBox();
+    await chip.click();
+    await expect(app.selectedCategoryChips).toHaveText(["travel"]);
+    expect((await chip.boundingBox()).width).toBe(width);
 
-    await app.categoryChip("travel").click();
-    await expect(app.categoryChip("travel")).not.toContainText("✕");
+    await chip.click();
+    await expect(chip).toHaveAttribute("aria-pressed", "false");
   });
 
   test("saves what is selected, in sorted order", async ({ app }) => {
@@ -146,7 +148,7 @@ test.describe("choosing categories", () => {
     await app.chipField.press(" ");
 
     await expect(app.chipField).toHaveCount(0);
-    await expect(app.categoryChip("fun")).toContainText("✕");
+    await expect(app.selectedCategoryChips).toHaveText(["fun"]);
     await expect(app.newCategoryChip).toBeVisible();
 
     await app.submit();
@@ -161,7 +163,7 @@ test.describe("choosing categories", () => {
     await app.chipField.pressSequentially("FUN");
     await app.chipField.press("Enter");
 
-    await expect(app.categoryChip("fun")).toContainText("✕");
+    await expect(app.selectedCategoryChips).toHaveText(["fun"]);
   });
 
   test("keeps every keystroke of a name", async ({ app }) => {
@@ -182,7 +184,7 @@ test.describe("choosing categories", () => {
     await app.descriptionInput.click();
 
     await expect(app.chipField).toHaveCount(0);
-    await expect(app.categoryChip("fun")).toContainText("✕");
+    await expect(app.selectedCategoryChips).toHaveText(["fun"]);
   });
 
   // Committing the draft rebuilds the chip row. Done as the chip is pressed,
@@ -194,7 +196,7 @@ test.describe("choosing categories", () => {
     await app.chipField.pressSequentially("fun");
     await app.categoryChip("travel").click();
 
-    await expect(app.categoryChip("travel")).toContainText("✕");
+    await expect(app.selectedCategoryChips).toHaveText(["travel"]);
   });
 
   // A phone keyboard commits a name on the space bar, but a paste can put a
@@ -206,8 +208,7 @@ test.describe("choosing categories", () => {
     await app.chipField.fill("zoo apple");
     await app.descriptionInput.click();
 
-    await expect(app.categoryChip("zoo")).toContainText("✕");
-    await expect(app.categoryChip("apple")).toContainText("✕");
+    await expect(app.selectedCategoryChips).toHaveText(["apple", "zoo"]);
   });
 
   test("selects an existing category rather than repeating it", async ({
@@ -221,7 +222,7 @@ test.describe("choosing categories", () => {
     await app.chipField.press(" ");
 
     await expect(app.categoryChips).toHaveCount(chips);
-    await expect(app.categoryChip("food")).toContainText("✕");
+    await expect(app.selectedCategoryChips).toHaveText(["food"]);
   });
 
   test("closes the field again on a backspace in an empty one", async ({
@@ -246,7 +247,7 @@ test.describe("choosing categories", () => {
     await app.openNewExpense();
 
     await expect(app.categoryChip("fun")).toBeVisible();
-    await expect(app.categoryChip("fun")).not.toContainText("✕");
+    await expect(app.selectedCategoryChips).toHaveCount(0);
   });
 });
 
@@ -327,6 +328,6 @@ test.describe("the shape of the chip block", () => {
     await app.nameCategory("cycling");
 
     await expect(app.categoryChip("cycling")).toBeInViewport();
-    await expect(app.categoryChip("cycling")).toContainText("✕");
+    await expect(app.selectedCategoryChips).toHaveText(["cycling"]);
   });
 });

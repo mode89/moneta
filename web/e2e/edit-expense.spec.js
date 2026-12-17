@@ -32,8 +32,7 @@ test.describe("editing an expense", () => {
     await expect(app.amountInput).toHaveValue("12.50");
     await expect(app.descriptionInput).toHaveValue("Groceries");
     await expect(app.dateInput).toHaveValue("2026-02-12");
-    await expect(app.categoryChip("food")).toContainText("✕");
-    await expect(app.categoryChip("shopping")).toContainText("✕");
+    await expect(app.selectedCategoryChips).toHaveText(["food", "shopping"]);
     await expect(app.deleteButton).toBeVisible();
   });
 
@@ -42,7 +41,7 @@ test.describe("editing an expense", () => {
 
     await expect(app.descriptionInput).toHaveValue("Coffee");
     await expect(app.amountInput).toHaveValue("3.25");
-    await expect(app.categoryChips.filter({ hasText: "✕" })).toHaveCount(0);
+    await expect(app.selectedCategoryChips).toHaveCount(0);
   });
 
   test("saves the changes and keeps the id", async ({ app }) => {

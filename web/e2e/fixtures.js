@@ -129,6 +129,9 @@ export class MonetaApp {
     this.dateInput = page.locator("#expense-date");
     this.categoryBlock = this.sheet.locator(".chiprow");
     this.categoryChips = this.sheet.locator(".chiprow .chip");
+    this.selectedCategoryChips = this.categoryBlock.getByRole("button", {
+      pressed: true,
+    });
     this.newCategoryChip = this.categoryChips.filter({ hasText: "+ new" });
     this.chipField = this.sheet.locator(".chip-field");
     this.submitButton = this.sheet.locator(".save");
@@ -323,7 +326,7 @@ export class MonetaApp {
   async setCategories(text) {
     const wanted =
       text.trim() === "" ? [] : text.trim().toLowerCase().split(/\s+/);
-    const selected = this.categoryChips.filter({ hasText: "✕" });
+    const selected = this.selectedCategoryChips;
     for (let count = await selected.count(); count > 0; count -= 1)
       await selected.first().click();
     for (const name of wanted) {

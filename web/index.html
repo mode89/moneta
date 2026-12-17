@@ -177,7 +177,7 @@
         white-space: nowrap;
         cursor: pointer;
       }
-      .chip.on { background: var(--ink); color: var(--paper); }
+      .chip.on, .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
       .chip i { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
       /* the uncategorised chip carries no ink, only the ring a list row draws
          around an expense with no category. On the selected chip that ring

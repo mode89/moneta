@@ -13,7 +13,7 @@ test.describe("adding an expense", () => {
     await expect(app.amountInput).toHaveValue("");
     await expect(app.descriptionInput).toHaveValue("");
     await expect(app.dateInput).toHaveValue(await app.todayIso());
-    await expect(app.categoryChips.filter({ hasText: "✕" })).toHaveCount(0);
+    await expect(app.selectedCategoryChips).toHaveCount(0);
     // Only the edit sheet offers deletion.
     await expect(app.deleteButton).toHaveCount(0);
   });
@@ -138,7 +138,7 @@ test.describe("adding an expense", () => {
 
     await expect(app.amountInput).toHaveValue("");
     await expect(app.descriptionInput).toHaveValue("");
-    await expect(app.categoryChips.filter({ hasText: "✕" })).toHaveCount(0);
+    await expect(app.selectedCategoryChips).toHaveCount(0);
     await expect(app.dateInput).toHaveValue(await app.todayIso());
   });
 

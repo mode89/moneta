@@ -416,12 +416,13 @@ function CategoryPicker(props) {
       <${For} each=${offered}>
         ${(name) => html`
           <button
-            class=${() => "chip" + (props.chosen.includes(name) ? " on" : "")}
+            class="chip"
+            aria-pressed=${() => props.chosen.includes(name)}
             onMouseDown=${keepFocus}
             onClick=${() => props.actions.toggle(name)}
           >
             <i style=${{ background: categoryInk(name) }}></i>
-            ${name}${() => (props.chosen.includes(name) ? " ✕" : "")}
+            ${name}
           </button>`}
       <//>
     </div>`;
